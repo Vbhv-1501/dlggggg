@@ -168,12 +168,7 @@ if (form) {
   const status = one('.form-status',form);
   const message = form.elements.message;
   if (product) message.value = 'I would like a quote for '+product+'.\n';
-  function updateChat() {
-    const href = chat('Hello DLG, '+(message.value.trim() || 'I would like to discuss flexible packaging.'));
-    one('#contact-chat').href = href;
-    one('.whatsapp-float').href = href;
-  }
-  updateChat();
+  if (product) one('.whatsapp-float').href = chat('Hello DLG, '+message.value.trim());
   function validate(input) {
     const value = input.value.trim();
     let error = '';
@@ -194,7 +189,6 @@ if (form) {
     input.oninput = ()=>{
       status.classList.remove('is-visible');
       if (input.getAttribute('aria-invalid')==='true') validate(input);
-      if (input===message) updateChat();
     };
   });
   form.onsubmit = e=>{
@@ -203,13 +197,16 @@ if (form) {
     if (invalid.length) {invalid[0].focus();return}
     const {name,email,phone,message} = Object.fromEntries(new FormData(form));
     const link = document.createElement('a');
-    const body = ['Name: '+name,'Email: '+email,'Phone: '+phone,'',message].join('\n');
-    link.href = 'mailto:dlginckatni@gmail.com?cc=productiondlginckatni@gmail.com&subject='+
-      encodeURIComponent('DLG enquiry — '+(product||name))+'&body='+encodeURIComponent(body);
-    link.textContent = 'Open your email app to review and send ↗';
+    const lines = ['Hello DLG, I have a packaging enquiry.', '',
+      'Full name: '+name.trim(), 'Email: '+email.trim(), 'Phone: '+phone.trim()];
+    if (product && !message.includes(product)) lines.push('Product: '+product);
+    lines.push('', 'Requirements:', message.trim());
+    link.href = chat(lines.join('\n'));
+    link.textContent = 'If WhatsApp didn’t open, continue here ↗';
+    link.rel = 'noreferrer';
     status.replaceChildren(link);
     status.classList.add('is-visible');
-    link.focus();
+    link.click();
   };
 }
 

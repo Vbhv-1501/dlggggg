@@ -79,6 +79,7 @@ body:has(.nav-menu.is-open) :is(.return-top,.quick-enquiry,.whatsapp-float){visi
 .field-warning{display:block;color:#a52a1d;margin-top:4px}
 .field-warning:empty{display:none}
 .form-status a{display:block;text-decoration:underline;padding:6px}
+.enquiry-note{display:block;text-align:center;margin-top:12px;color:#585267;line-height:1.5}
 #enquiry{scroll-margin-top:24px}
 @media(max-width:600px){
  .filters button{font-size:12px;padding:10px 13px}
