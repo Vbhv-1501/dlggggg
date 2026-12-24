@@ -108,7 +108,7 @@ h2 em,.stage em{font-family:Editorial,Georgia,serif;font-weight:430;letter-spaci
 .split-header,.split-header__brand,.split-header__navbar{transition:background .35s,box-shadow .35s}
 .home:not(.scrolled) :is(.split-header,.split-header__brand,.split-header__navbar){background:transparent;box-shadow:none}
 .home:not(.scrolled) .split-header{border-bottom:1px solid #ffffff38;height:clamp(84px,7vw,110px)}
-.home:not(.scrolled) :is(.split-header__brand,.mobile-brand) img{content:url(dlg/logo/dlg-logo-white.png)}
+.home:not(.scrolled) :is(.split-header__brand,.mobile-brand) img{content:url(dlg/logo/dlg-wordmark-white.webp)}
 .home:not(.scrolled) .desktop-cta{background:white;color:var(--dlg-purple)}
 .home:not(.scrolled) .desktop-cta .btn-pill__circle{color:inherit}
 @media(min-width:961px){
@@ -214,7 +214,11 @@ h2 em,.stage em{font-family:Editorial,Georgia,serif;font-weight:430;letter-spaci
  .pouch-gallery img{margin-bottom:10px}
 }
 
-@media(max-width:900px),(pointer:coarse){.stage video{transform:none}}
+@media(max-width:900px),(pointer:coarse){
+ .stage video{transform:translateZ(0)}
+ .stage:after{transform:translateZ(0)}
+ .home:not(.past-stage) :is(.brand-track,.ind-marquee__track,.rotating-stamp__ring){animation-play-state:paused}
+}
 .brand-wall{max-width:1200px;gap:16px;--logo-gap:16px}
 .brand-wall .brand-card{flex:0 0 calc(20% - 13px);min-width:0;padding:12px;aspect-ratio:1.65}
 .brand-card img{width:100%;height:100%;object-fit:contain;min-width:0}
@@ -261,5 +265,5 @@ h2 em,.stage em{font-family:Editorial,Georgia,serif;font-weight:430;letter-spaci
 #product-formats .card__media{padding:0;aspect-ratio:3/2;height:auto}
 #product-formats .card__media img{width:100%;height:100%}
 #product-formats .card:hover .card__media img{transform:none}
-img:is([src$="/galaxy-pouching-machine.jpg"],[src$="/plex-extrusion-lamination.jpg"],[src$="/pelican-solomork.jpg"],[src$="/santosh-printing-machine.jpg"]){filter:url(#machine-white)}
+img:is([src$="/galaxy-pouching-machine.webp"],[src$="/plex-extrusion-lamination.webp"],[src$="/pelican-solomork.webp"],[src$="/santosh-printing-machine.webp"]){filter:url(#machine-white)}
 .pouch-gallery .gallery-tile small{display:block;margin-top:4px;color:#655b74;font-weight:500;font-size:.82em}

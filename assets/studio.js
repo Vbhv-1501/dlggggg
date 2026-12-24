@@ -69,7 +69,7 @@
     const video = stage.querySelector('video');
     const play = () => video.play().catch(() => {});
     video.muted = true;
-    play();
+    if (video.autoplay) play();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
     document.addEventListener('pointerdown', play, {once:true});
     const updateHeader = () => document.body.classList.toggle('scrolled', scrollY > 32);
