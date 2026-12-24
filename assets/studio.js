@@ -11,15 +11,7 @@
       copy.setAttribute('aria-hidden', 'true');
       track.append(copy);
     }
-    const control = document.createElement('button');
-    control.type = 'button';
-    control.className = 'brand-toggle';
-    control.setAttribute('aria-label', 'Pause logo carousel');
-    control.addEventListener('click', () => {
-      const paused = track.classList.toggle('paused');
-      control.setAttribute('aria-label', paused ? 'Resume logo carousel' : 'Pause logo carousel');
-    });
-    wall.append(track, control);
+    wall.append(track);
     wall.classList.add('carousel-ready');
   });
   const menu = $('#navMenu');
