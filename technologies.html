@@ -84,6 +84,16 @@
 </div>
 </header>
 <main>
+<!-- Key out only the near-black studio backdrop on the four dark-backed machines. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<filter id="machine-white" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+  <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  6 6 6 0 -0.85" result="machine"/>
+  <feFlood flood-color="white" result="paper"/>
+  <feComposite in="machine" in2="paper" operator="over"/>
+</filter>
+</defs>
+</svg>
 <section class="page-banner">
 <img width="1535" height="1024" srcset="assets/dlg/responsive/factory-floor-wide.webp 640w, assets/dlg/factory/factory-floor-wide.jpg 1535w" sizes="100vw" alt="" class="page-banner__bg" src="assets/dlg/factory/factory-floor-wide.jpg"/>
 <div class="container page-banner__inner">
@@ -158,7 +168,7 @@
 <li><a href="products.html#laminated-rolls">Laminated Rolls</a></li>
 <li><a href="products.html#center-seal-pouches">Center Seal Pouches</a></li>
 <li><a href="products.html#three-side-seal-pouches">Three Side Seal Pouches</a></li>
-<li><a href="products.html#zipper-pouches">Zipper Pouches</a></li>
+<li><a href="products.html#zipper-pouches">Stand-Up Zipper Pouches</a></li>
 <li><a href="products.html#stand-up-pouches">Stand-Up Pouches</a></li>
 <li><a href="products.html#bopp-bags">BOPP Bags</a></li>
 </ul>

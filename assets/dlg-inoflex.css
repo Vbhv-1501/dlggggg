@@ -515,9 +515,10 @@ p:last-child { margin-bottom: 0; }
 }
 .ceo-photo-frame img {
   width: 100%;
-  height: 430px;
+  height: auto;
+  aspect-ratio: 1 / 1.07;
   object-fit: cover;
-  object-position: top center;
+  object-position: center bottom;
 }
 .ceo-note-card {
   background: #FFFDF8;
@@ -740,7 +741,7 @@ p:last-child { margin-bottom: 0; }
 @media (max-width: 767px) {
   .container { padding: 0 18px; }
   .section { padding: 44px 0; }
-  .about-media-img img, .ceo-photo-frame img { height: 280px; }
+  .about-media-img img { height: 280px; }
   .ceo-note-card { padding: 24px 20px; }
   .rotating-stamp { width: 88px; height: 88px; }
   .stat-cards, .grid--2, .grid--4, .gallery-grid, .footer__grid { grid-template-columns: 1fr; }
