@@ -10,16 +10,23 @@
       toggle.addEventListener("click", function () {
         var open = navMenu.classList.toggle("is-open");
         toggle.setAttribute("aria-expanded", String(open));
+        if (open) navMenu.querySelector("a").focus({preventScroll:true});
+      });
+      matchMedia("(max-width: 960px)").addEventListener("change", function () {
+        navMenu.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+        navMenu.querySelectorAll(".nav-item.is-open").forEach(function (item) {
+          item.classList.remove("is-open");
+          item.querySelector("a").removeAttribute("aria-expanded");
+        });
       });
     }
     document.querySelectorAll(".nav-item--has-drop > .nav-link").forEach(function (link) {
       link.addEventListener("click", function (e) {
         if (window.innerWidth <= 960) {
           var parent = link.parentElement;
-          if (!parent.classList.contains("is-open")) {
-            e.preventDefault();
-            parent.classList.add("is-open");
-          }
+          e.preventDefault();
+          link.setAttribute("aria-expanded", String(parent.classList.toggle("is-open")));
         }
       });
     });
@@ -112,6 +119,10 @@
         }
         showcase.querySelector(".ind-showcase__caption").textContent = item ? item.dataset.indCap : "Pouch gallery";
         (narrow.matches ? item : list).append(showcase);
+        if (item && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          item.querySelector(".ind-acc-panel").animate([{opacity:0,transform:"translateY(-6px)"},{opacity:1,transform:"none"}],260);
+          showcase.querySelector(".ind-marquee").animate([{opacity:0,transform:"translateX(28px)"},{opacity:1,transform:"none"}],380);
+        }
         if (track.getAnimations) track.getAnimations().forEach(animation => animation.currentTime = 0);
       }
       items.forEach(item => item.querySelector("button").addEventListener("click", () => {
@@ -122,50 +133,5 @@
       sync();
     }
 
-    // 6. Lightbox
-    var lb = document.getElementById("dlgLightbox");
-    var lbImg = document.getElementById("dlgLightboxImg");
-    var lbCap = document.getElementById("dlgLightboxCap");
-    document.querySelectorAll("[data-lightbox]").forEach(function (el) {
-      el.addEventListener("click", function () {
-        if (!lb || !lbImg) return;
-        lbImg.src = el.getAttribute("data-lightbox");
-        if (lbCap) lbCap.textContent = el.getAttribute("data-caption") || "";
-        lb.classList.add("is-open");
-      });
-    });
-    if (lb) {
-      lb.addEventListener("click", function (e) {
-        if (e.target === lb || e.target.closest("[data-close-lb]")) {
-          lb.classList.remove("is-open");
-        }
-      });
-    }
-
-    // 7. Enquiry Form Validation + Mailto
-    document.querySelectorAll(".js-dlg-enquiry").forEach(function (form) {
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var name = (form.querySelector("[name='name']") || {}).value || "";
-        var email = (form.querySelector("[name='email']") || {}).value || "";
-        var phone = (form.querySelector("[name='phone']") || {}).value || "";
-        var msg = (form.querySelector("[name='message']") || {}).value || "";
-        var status = form.querySelector(".form-status");
-        if (!name.trim() || !email.trim() || !phone.trim() || !msg.trim()) {
-          if (status) {
-            status.className = "form-status is-visible";
-            status.textContent = "Please fill in all required fields.";
-          }
-          return;
-        }
-        var subject = encodeURIComponent("DLG Packaging Enquiry, " + name.trim());
-        var body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\nPhone: " + phone + "\n\nRequirements:\n" + msg);
-        var mailto = "mailto:dlginckatni@gmail.com?cc=productiondlginckatni@gmail.com&subject=" + subject + "&body=" + body;
-        if (status) {
-          status.className = "form-status is-visible";
-          status.innerHTML = 'Enquiry validated. <a href="' + mailto + '" style="text-decoration:underline;font-weight:700;">Click here to send via your email client</a> or call <strong>07622 - 440999</strong>.';
-        }
-      });
-    });
   });
 })();

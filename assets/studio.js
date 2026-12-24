@@ -2,16 +2,18 @@
   const $ = s => document.querySelector(s);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.brand-wall').forEach(wall => {
-    const track = document.createElement('div');
-    track.className = 'brand-track';
     const cards = Array.from(wall.children);
-    track.append(...cards);
-    for (const card of cards) {
-      const copy = card.cloneNode(true);
-      copy.setAttribute('aria-hidden', 'true');
-      track.append(copy);
+    for (const group of [cards.slice(0, 8), cards.slice(8)]) {
+      const track = document.createElement('div');
+      track.className = 'brand-track';
+      track.append(...group);
+      for (const card of group) {
+        const copy = card.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        track.append(copy);
+      }
+      wall.append(track);
     }
-    wall.append(track);
     wall.classList.add('carousel-ready');
   });
   const menu = $('#navMenu');

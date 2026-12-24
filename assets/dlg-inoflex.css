@@ -49,35 +49,11 @@ p:last-child { margin-bottom: 0; }
 .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 .section { padding: 76px 0; }
 .section--light { background: var(--dlg-light); }
-.section--purple { background: var(--dlg-purple); color: var(--dlg-white); }
-.section--purple h2, .section--purple h3, .section--purple p { color: var(--dlg-white); }
 
 .icon {
   width: 20px; height: 20px;
   stroke: currentColor; stroke-width: 1.85; fill: none;
   stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
-}
-
-/* Pill Tag (Inoflex "Know INOFLEX" / "Our RANGE" style) */
-.pill-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 16px;
-  background: var(--dlg-white);
-  border: 1px solid var(--dlg-border);
-  border-radius: 50px;
-  font-family: 'Manrope', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--dlg-purple);
-  margin-bottom: 14px;
-  box-shadow: 0 2px 10px rgba(41,22,83,0.05);
-}
-.pill-tag--dark {
-  background: rgba(255,255,255,0.12);
-  border-color: rgba(255,255,255,0.22);
-  color: var(--dlg-white);
 }
 
 /* Pill CTA Button with Circular Arrow (Inoflex Signature) */
@@ -124,8 +100,6 @@ p:last-child { margin-bottom: 0; }
 }
 .btn--primary { background: var(--dlg-orange); color: var(--dlg-white); }
 .btn--primary:hover { background: var(--dlg-orange-hover); color: var(--dlg-white); transform: translateY(-2px); }
-.btn--outline-white { background: transparent; color: var(--dlg-white); border-color: rgba(255,255,255,0.75); }
-.btn--outline-white:hover { background: var(--dlg-white); color: var(--dlg-purple); }
 .btn--sm { padding: 8px 18px; font-size: 0.78rem; }
 
 /* ==========================================================================
@@ -610,7 +584,7 @@ p:last-child { margin-bottom: 0; }
 .group-card img { max-height: 66px; width: auto; object-fit: contain; margin-bottom: 12px; }
 .group-card strong { color: var(--dlg-purple); font-family: 'Manrope', sans-serif; font-size: 0.9rem; }
 
-/* Forms & Lightbox */
+/* Forms */
 .form-card { background: var(--dlg-white); border: 1px solid var(--dlg-border); border-top: 3px solid var(--dlg-orange); border-radius: 14px; padding: 32px; }
 .form-group { margin-bottom: 16px; }
 .form-label { display: block; font-family: 'Manrope', sans-serif; font-size: 0.84rem; font-weight: 600; color: var(--dlg-purple); margin-bottom: 6px; }
@@ -619,10 +593,6 @@ p:last-child { margin-bottom: 0; }
 .form-status { margin-top: 14px; padding: 12px 14px; border-radius: 8px; background: #F4F2FA; border: 1px solid var(--dlg-purple-sec); color: var(--dlg-purple); font-size: 0.9rem; display: none; }
 .form-status.is-visible { display: block; }
 
-.lightbox { position: fixed; inset: 0; z-index: 2000; background: rgba(27,14,56,0.88); display: none; align-items: center; justify-content: center; padding: 20px; }
-.lightbox.is-open { display: flex; }
-.lightbox__box { background: var(--dlg-white); border-radius: 12px; padding: 16px; max-width: 920px; width: 100%; position: relative; }
-.lightbox__close { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border: 1px solid var(--dlg-border); background: var(--dlg-white); color: var(--dlg-purple); border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
 /* Floating WhatsApp Button */
 .whatsapp-float {
@@ -765,7 +735,6 @@ p:last-child { margin-bottom: 0; }
   .container { padding: 0 18px; }
   .section { padding: 44px 0; }
   .about-media-img img, .ceo-photo-frame img { height: 280px; }
-  .floating-chip { left: 8px; padding: 10px 14px; }
   .ceo-note-card { padding: 24px 20px; }
   .rotating-stamp { width: 88px; height: 88px; }
   .stat-cards, .grid--2, .grid--4, .gallery-grid, .footer__grid { grid-template-columns: 1fr; }

@@ -37,7 +37,7 @@ h2{font-size:clamp(34px,4vw,70px);line-height:1.09;letter-spacing:-.055em;font-w
 .page-banner__bg{opacity:.92;mask-image:linear-gradient(90deg,transparent 8%,#0002 38%,black);height:120%;top:-10%}
 .page-banner h1{font-size:clamp(42px,5.3vw,94px);max-width:17ch;line-height:1.04;letter-spacing:-.055em;font-weight:700;margin:24px 0}
 .page-banner p{max-width:min(52ch,60%);font-size:18px}
-.card,.dlg-product-slide{border-radius:24px;box-shadow:0 14px 48px #2916530a}
+.card{border-radius:24px;box-shadow:0 14px 48px #2916530a}
 .card__body{padding:clamp(20px,2vw,38px)}
 .card__title{font-size:clamp(22px,1.7vw,32px);letter-spacing:-.04em}
 .card__media{height:clamp(240px,21vw,390px)}
@@ -120,7 +120,7 @@ h2 em,.stage em{font-family:Editorial,Georgia,serif;font-weight:430;letter-spaci
 .stage video,.stage:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;pointer-events:none}
 .stage video{transform:translateY(var(--drift,0px))}
 .stage:after{content:"";z-index:-1;background:linear-gradient(180deg,#120a26a6,transparent 30%,#13092720 54%,#120827c9),linear-gradient(90deg,#180b35cf,#26144773 45%,#1c103314 87%)}
-.pitch{margin:auto 0;padding:6vh 0;animation:enter 1s both}
+.pitch{margin:auto 0;padding:6vh 0;animation:enter .85s both}
 .pitch .kicker:before,.formats .kicker:before,.questions .kicker:before{height:14px;width:20px;transform:skewX(-21deg);background:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 8px)}
 .stage h1{font:600 clamp(82px,min(9.5vw,15.8vh),180px)/.96 Manrope,Arial,sans-serif;letter-spacing:-.075em;color:white;margin:.2em 0 .24em}
 .stage em{display:block;color:var(--accent);line-height:1.02}
@@ -225,7 +225,7 @@ h2 em,.stage em{font-family:Editorial,Georgia,serif;font-weight:430;letter-spaci
  /* A trailing gap makes each copy exactly half the width of the track. */
  .brand-track{
    display:flex;width:max-content;gap:var(--logo-gap);padding-right:var(--logo-gap);
-   animation:brand-loop 65s linear infinite;
+   animation:brand-loop 36s linear infinite;
  }
  .brand-track .brand-card{display:flex;flex:none;width:clamp(150px,19cqw,225px)}
 }
@@ -248,5 +248,5 @@ h2 em,.stage em{font-family:Editorial,Georgia,serif;font-weight:430;letter-spaci
 }
 @media(max-width:960px) and (prefers-reduced-motion:no-preference){
  .brand-wall .brand-track .brand-card{flex:none;width:clamp(130px,41cqw,190px)}
- .brand-track{animation-duration:52s}
+ .brand-track{animation-duration:28s}
 }
