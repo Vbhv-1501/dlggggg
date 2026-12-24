@@ -70,27 +70,47 @@
       }
     });
 
-    // 5. Interactive Industries Accordion + Image Switcher (Screenshot 4)
-    var showcaseImg = document.getElementById("indShowcaseImg");
-    var showcaseCap = document.getElementById("indShowcaseCap");
-    document.querySelectorAll(".ind-acc-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var item = btn.closest(".ind-acc-item");
-        if (!item) return;
-        document.querySelectorAll(".ind-acc-item").forEach(function (el) { el.classList.remove("is-active"); });
-        item.classList.add("is-active");
-        var imgSrc = item.getAttribute("data-ind-img");
-        var cap = item.getAttribute("data-ind-cap");
-        if (showcaseImg && imgSrc) {
-          showcaseImg.style.opacity = "0.25";
-          setTimeout(function () {
-            showcaseImg.src = imgSrc;
-            showcaseImg.style.opacity = "1";
-          }, 140);
+    // Keep the selected examples visible beside the list or inside the mobile panel.
+    const showcase = document.querySelector(".ind-showcase");
+    if (showcase) {
+      const list = showcase.parentElement;
+      const track = showcase.querySelector(".ind-marquee__track");
+      const narrow = matchMedia("(max-width: 960px)");
+      const items = list.querySelectorAll(".ind-acc-item");
+      function select(item) {
+        items.forEach(other => {
+          other.classList.toggle("is-active", other === item);
+          other.querySelector("button").setAttribute("aria-expanded", String(other === item));
+        });
+        const sources = item.dataset.indImages.split(" ");
+        const cards = sources.map(src => {
+          const card = document.createElement("div");
+          card.className = "ind-marquee__card";
+          const image = new Image();
+          image.loading = "lazy";
+          image.alt = decodeURIComponent(src.split("/").pop()).replace(/^\d+-|\.\w+$/g, "").replaceAll("-", " ");
+          image.src = src;
+          card.append(image);
+          return card;
+        });
+        track.replaceChildren(...cards);
+        track.classList.toggle("single", cards.length === 1);
+        if (cards.length > 1) {
+          cards.forEach(card => {
+            const copy = card.cloneNode(true);
+            copy.setAttribute("aria-hidden", "true");
+            track.append(copy);
+          });
         }
-        if (showcaseCap && cap) showcaseCap.textContent = cap;
-      });
-    });
+        showcase.querySelector(".ind-showcase__caption").textContent = item.dataset.indCap;
+        (narrow.matches ? item : list).append(showcase);
+        if (track.getAnimations) track.getAnimations().forEach(animation => animation.currentTime = 0);
+      }
+      items.forEach(item => item.querySelector("button").addEventListener("click", () => select(item)));
+      const sync = () => select(list.querySelector(".ind-acc-item.is-active"));
+      narrow.addEventListener("change", sync);
+      sync();
+    }
 
     // 6. Lightbox
     var lb = document.getElementById("dlgLightbox");

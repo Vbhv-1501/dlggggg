@@ -209,24 +209,6 @@ p:last-child { margin-bottom: 0; }
 /* ==========================================================================
    Hero & Inner Page Banner
    ========================================================================== */
-.hero {
-  position: relative;
-  min-height: 540px;
-  display: flex; align-items: center;
-  background: var(--dlg-purple);
-  color: var(--dlg-white);
-  overflow: hidden;
-}
-.hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.52; pointer-events: none; }
-.hero__scrim {
-  position: absolute; inset: 0;
-  background: linear-gradient(95deg, rgba(41,22,83,0.92) 0%, rgba(41,22,83,0.72) 55%, rgba(41,22,83,0.28) 100%);
-}
-.hero__content { position: relative; z-index: 2; padding: 72px 0; max-width: 700px; }
-.hero__title { color: var(--dlg-white); margin-bottom: 16px; }
-.hero__desc { color: rgba(255,255,255,0.9); font-size: 1.06rem; margin-bottom: 28px; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-
 .page-banner {
   position: relative; background: var(--dlg-purple); color: var(--dlg-white);
   padding: 64px 0; border-bottom: 3px solid var(--dlg-orange); overflow: hidden;
@@ -343,80 +325,6 @@ p:last-child { margin-bottom: 0; }
   color: var(--dlg-purple);
   line-height: 1.3;
 }
-
-/* ==========================================================================
-   What We Manufacture Overlapping Dark Banner + Swiper Cards (Screenshot 3)
-   ========================================================================== */
-.mfg-band {
-  position: relative;
-  background: var(--dlg-purple);
-  padding: 68px 0 155px;
-  overflow: hidden;
-}
-.mfg-band__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.22; }
-.mfg-band__inner {
-  position: relative; z-index: 2;
-  display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 20px;
-}
-.mfg-band h2 { color: var(--dlg-white); }
-.mfg-band h2 span { color: var(--dlg-orange); }
-
-.mfg-carousel-wrap {
-  position: relative;
-  z-index: 5;
-  margin-top: -115px;
-  padding-bottom: 64px;
-}
-.dlg-product-slide {
-  background: var(--dlg-white);
-  border: 1px solid var(--dlg-border);
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 10px 30px rgba(41,22,83,0.08);
-  transition: transform 0.28s var(--dlg-ease), box-shadow 0.28s var(--dlg-ease), border-color 0.28s var(--dlg-ease);
-}
-.dlg-product-slide:hover {
-  transform: translateY(-5px);
-  border-color: var(--dlg-purple-sec);
-  box-shadow: 0 16px 36px rgba(41,22,83,0.14);
-}
-.dlg-product-slide__media {
-  position: relative;
-  height: 220px;
-  background: var(--dlg-white);
-  padding: 18px;
-  display: flex; align-items: center; justify-content: center;
-}
-.dlg-product-slide__media img {
-  max-height: 100%; max-width: 100%; object-fit: contain;
-  transition: transform 0.35s var(--dlg-ease);
-}
-.dlg-product-slide:hover .dlg-product-slide__media img { transform: scale(1.05); }
-.dlg-product-slide__badge {
-  position: absolute;
-  bottom: -20px; left: 22px;
-  width: 44px; height: 44px;
-  border-radius: 50%;
-  background: var(--dlg-orange);
-  color: var(--dlg-white);
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 6px 14px rgba(242,140,0,0.35);
-}
-.dlg-product-slide__body { padding: 30px 22px 22px; }
-.dlg-product-slide__title { font-size: 1.08rem; font-weight: 700; color: var(--dlg-purple); margin-bottom: 6px; }
-.dlg-product-slide__desc { font-size: 0.88rem; color: var(--dlg-muted); margin-bottom: 0; }
-
-.dlg-swiper { padding: 10px 6px 48px; }
-.dlg-swiper .swiper-button-next,
-.dlg-swiper .swiper-button-prev {
-  width: 40px; height: 40px;
-  border-radius: 50%;
-  background: rgba(41,22,83,0.86);
-  color: var(--dlg-white);
-}
-.dlg-swiper .swiper-button-next::after,
-.dlg-swiper .swiper-button-prev::after { font-size: 14px; font-weight: 800; }
-.dlg-swiper .swiper-pagination-bullet-active { background: var(--dlg-orange); }
 
 /* ==========================================================================
    Industries Accordion + Dynamic Image Switcher (Screenshot 4)
@@ -613,13 +521,7 @@ p:last-child { margin-bottom: 0; }
   transform: translateY(-3px);
   box-shadow: 0 10px 24px rgba(41,22,83,0.09);
 }
-.brand-card__name {
-  font-family: 'Manrope', sans-serif;
-  font-size: 0.98rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: var(--dlg-purple);
-}
+
 
 /* CEO Desk Pen-Note Section */
 .ceo-grid {
@@ -851,7 +753,6 @@ p:last-child { margin-bottom: 0; }
   .nav-dropdown { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: none; border-left: 2px solid var(--dlg-orange); margin: 4px 0 8px 12px; display: none; }
   .nav-item.is-open > .nav-dropdown { display: block; }
   .industries-split, .grid--3, .ceo-grid { grid-template-columns: 1fr; }
-  .brand-card { flex: 0 1 calc(50% - 14px); }
 }
 
 @media (min-width: 961px) {
@@ -861,12 +762,9 @@ p:last-child { margin-bottom: 0; }
 @media (max-width: 767px) {
   .container { padding: 0 18px; }
   .section { padding: 44px 0; }
-  .hero { min-height: 420px; }
-  .hero__content { padding: 44px 0; }
   .about-media-img img, .ceo-photo-frame img { height: 280px; }
   .floating-chip { left: 8px; padding: 10px 14px; }
   .ceo-note-card { padding: 24px 20px; }
-  .brand-card { flex: 1 1 100%; }
   .rotating-stamp { width: 88px; height: 88px; }
   .stat-cards, .grid--2, .grid--4, .gallery-grid, .footer__grid { grid-template-columns: 1fr; }
   .floating-footer-wrap { padding: 12px; }

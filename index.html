@@ -78,7 +78,10 @@
 </header>
 <main>
 <section class="stage">
-<video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback aria-hidden="true" poster="assets/dlg/facility.jpg" src="assets/dlg/facility.mp4"></video>
+<video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback aria-hidden="true" poster="assets/dlg/facility.jpg" preload="auto">
+<source media="(max-width: 900px), (max-width: 1100px) and (pointer: coarse)" src="assets/dlg/facility-mobile.mp4" type="video/mp4"/>
+<source src="assets/dlg/facility.mp4" type="video/mp4"/>
+</video>
 <div class="pitch">
 <div class="kicker">DLG Incorporation Pvt. Ltd.</div>
 <h1>Flexible <em>Packaging.</em></h1>
@@ -88,7 +91,6 @@
 <a class="catalog" download href="assets/dlg/DLG-Incorporation-Catalog.pdf"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>Download Catalog</a>
 </div></div>
 <div class="stage-base">
-<a href="#about" class="scrollcue"><svg class="icon" viewBox="0 0 24 24"><path d="M12 1v21m-7-7 7 7 7-7"/></svg>Scroll to explore</a>
 <span><svg class="icon" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Katni, Madhya Pradesh</span>
 </div>
 </section>
@@ -196,64 +198,64 @@
 <h2 style="margin-bottom:32px;">Industries <em>we serve.</em></h2>
 <div class="industries-split">
 <div class="anim-item anim-fade-right">
-<div class="ind-acc-item is-active" data-ind-cap="Food Products" data-ind-img="assets/dlg/product-range/product-range-01.jpeg">
-<button class="ind-acc-btn" type="button">
+<div class="ind-acc-item is-active" data-ind-cap="Food Products" data-ind-images="assets/dlg/pouch-mockups/05-AV-Cashew-Nuts.webp assets/dlg/pouch-mockups/14-Pavan-Ji-Magic-Noodles.webp assets/dlg/pouch-mockups/11-Active-Pasta.webp assets/dlg/pouch-mockups/13-Pavan-Ji-Pasta.webp">
+<button class="ind-acc-btn" type="button" aria-expanded="true">
 <span class="ind-acc-title"><svg class="icon" viewbox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg><span>Food Products</span></span>
 <svg class="icon" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
 </button>
 <div class="ind-acc-panel">High-barrier food-grade laminates engineered to preserve freshness, aroma, and shelf life.</div>
 </div>
-<div class="ind-acc-item" data-ind-cap="Spices &amp; Seasonings" data-ind-img="assets/dlg/product-range/product-range-06.jpeg">
-<button class="ind-acc-btn" type="button">
+<div class="ind-acc-item" data-ind-cap="Spices &amp; Seasonings" data-ind-images="assets/dlg/products/three-side-seal-pouches.jpg">
+<button class="ind-acc-btn" type="button" aria-expanded="false">
 <span class="ind-acc-title"><svg class="icon" viewbox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></svg><span>Spices &amp; Seasonings</span></span>
 <svg class="icon" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
 </button>
 <div class="ind-acc-panel">Moisture and aroma-lock pouch structures tailored for whole and ground spices.</div>
 </div>
-<div class="ind-acc-item" data-ind-cap="Namkeen &amp; Snacks" data-ind-img="assets/dlg/product-range/product-range-15.jpeg">
-<button class="ind-acc-btn" type="button">
+<div class="ind-acc-item" data-ind-cap="Namkeen &amp; Snacks" data-ind-images="assets/dlg/pouch-mockups/Realistic%20blue%20Hindi%20snack%20pouch.webp assets/dlg/pouch-mockups/10-Pavan-Ji-Corn-Puff.webp assets/dlg/pouch-mockups/07-Sunil-Khasta-Mixture.webp assets/dlg/pouch-mockups/09-Pavan-Ji-Tornado.webp assets/dlg/pouch-mockups/01-Hulchal-Finger-Chips.webp">
+<button class="ind-acc-btn" type="button" aria-expanded="false">
 <span class="ind-acc-title"><svg class="icon" viewbox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path><path d="M8.5 8.5v.01"></path><path d="M16 15.5v.01"></path><path d="M12 12v.01"></path></svg><span>Namkeen &amp; Snacks</span></span>
 <svg class="icon" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
 </button>
 <div class="ind-acc-panel">Vibrant rotogravure printed pouches and roll stock built for high-speed FFS snack lines.</div>
 </div>
-<div class="ind-acc-item" data-ind-cap="Rice &amp; Pulses" data-ind-img="assets/dlg/products/bopp-bags.jpg">
-<button class="ind-acc-btn" type="button">
+<div class="ind-acc-item" data-ind-cap="Rice &amp; Pulses" data-ind-images="assets/dlg/pouch-mockups/02-Shri-Niwas.webp assets/dlg/pouch-mockups/17-Jai-Govind-Ji-Murmura.webp assets/dlg/pouch-mockups/02-Pooja-Hara-Matar.webp">
+<button class="ind-acc-btn" type="button" aria-expanded="false">
 <span class="ind-acc-title"><svg class="icon" viewbox="0 0 24 24"><path d="M2 22 16 8"></path><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"></path><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"></path></svg><span>Rice &amp; Pulses</span></span>
 <svg class="icon" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
 </button>
 <div class="ind-acc-panel">Durable BOPP bags and stand-up pouches for retail and bulk grain packaging.</div>
 </div>
-<div class="ind-acc-item" data-ind-cap="Flour &amp; Bakery Products" data-ind-img="assets/dlg/products/center-seal-pouches.jpg">
-<button class="ind-acc-btn" type="button">
+<div class="ind-acc-item" data-ind-cap="Flour &amp; Bakery Products" data-ind-images="assets/dlg/pouch-mockups/10-Charminar-Atta.webp assets/dlg/pouch-mockups/04-Manik-Gold-Maida.webp assets/dlg/pouch-mockups/03-Manik-Gold-Rawa.webp assets/dlg/pouch-mockups/20-Manik-Gold-Sooji.webp">
+<button class="ind-acc-btn" type="button" aria-expanded="false">
 <span class="ind-acc-title"><svg class="icon" viewbox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span>Flour &amp; Bakery Products</span></span>
 <svg class="icon" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
 </button>
 <div class="ind-acc-panel">Tear-resistant center-seal and stand-up structures for atta, flour, and bakery mixes.</div>
 </div>
-<div class="ind-acc-item" data-ind-cap="FMCG Products" data-ind-img="assets/dlg/products/zipper-pouches.jpg">
-<button class="ind-acc-btn" type="button">
+<div class="ind-acc-item" data-ind-cap="FMCG Products" data-ind-images="assets/dlg/pouch-mockups/03-Riddhi-Siddhi.webp assets/dlg/pouch-mockups/09-Fun-Time-Chips.webp assets/dlg/pouch-mockups/05-AV-Cashew-Nuts.webp assets/dlg/pouch-mockups/14-Pavan-Ji-Magic-Noodles.webp">
+<button class="ind-acc-btn" type="button" aria-expanded="false">
 <span class="ind-acc-title"><svg class="icon" viewbox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg><span>FMCG Products</span></span>
 <svg class="icon" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
 </button>
 <div class="ind-acc-panel">Custom-engineered laminated rolls and zipper pouches for fast-moving consumer goods.</div>
 </div>
-<div class="ind-acc-item" data-ind-cap="Personal Care Products" data-ind-img="assets/dlg/products/three-side-seal-pouches.jpg">
-<button class="ind-acc-btn" type="button">
+<div class="ind-acc-item" data-ind-cap="Personal Care Products" data-ind-images="assets/dlg/products/care-sachet.svg">
+<button class="ind-acc-btn" type="button" aria-expanded="false">
 <span class="ind-acc-title"><svg class="icon" viewbox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path></svg><span>Personal Care Products</span></span>
 <svg class="icon" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
 </button>
 <div class="ind-acc-panel">Compact three-side seal sachets and pouches for single-use and retail care products.</div>
 </div>
-<div class="ind-acc-item" data-ind-cap="Agricultural Products" data-ind-img="assets/dlg/products/stand-up-pouches.jpg">
-<button class="ind-acc-btn" type="button">
+<div class="ind-acc-item" data-ind-cap="Agricultural Products" data-ind-images="assets/dlg/pouch-mockups/02-Pooja-Hara-Matar.webp assets/dlg/pouch-mockups/02-Shri-Niwas.webp assets/dlg/pouch-mockups/01-Mansukhji-Chana-Jor-Garam.webp">
+<button class="ind-acc-btn" type="button" aria-expanded="false">
 <span class="ind-acc-title"><svg class="icon" viewbox="0 0 24 24"><path d="M7 20h10"></path><path d="M10 20c5.5-2.5.8-6.4 3-10"></path><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"></path><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"></path></svg><span>Agricultural Products</span></span>
 <svg class="icon" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
 </button>
 <div class="ind-acc-panel">Strong, protective flexible packaging built for seeds and agricultural inputs.</div>
 </div>
-<div class="ind-acc-item" data-ind-cap="Industrial Packaging" data-ind-img="assets/dlg/products/laminated-rolls.jpg">
-<button class="ind-acc-btn" type="button">
+<div class="ind-acc-item" data-ind-cap="Industrial Packaging" data-ind-images="assets/dlg/products/laminated-rolls.jpg">
+<button class="ind-acc-btn" type="button" aria-expanded="false">
 <span class="ind-acc-title"><svg class="icon" viewbox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path></svg><span>Industrial Packaging</span></span>
 <svg class="icon" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
 </button>
@@ -261,9 +263,9 @@
 </div></div>
 <div class="ind-showcase anim-item anim-fade-left">
 <div class="ind-marquee">
-<div class="ind-marquee__track"><div class="ind-marquee__card"><img alt="Stand-Up Pouches" src="assets/dlg/products/stand-up-pouches.jpg"/></div><div class="ind-marquee__card"><img alt="Center Seal Pouches" src="assets/dlg/products/center-seal-pouches.jpg"/></div><div class="ind-marquee__card"><img alt="Zipper Pouches" src="assets/dlg/products/zipper-pouches.jpg"/></div><div class="ind-marquee__card"><img alt="Laminated Rolls" src="assets/dlg/products/laminated-rolls.jpg"/></div><div class="ind-marquee__card"><img alt="BOPP Bags" src="assets/dlg/products/bopp-bags.jpg"/></div><div class="ind-marquee__card"><img alt="Three Side Seal Pouches" src="assets/dlg/products/three-side-seal-pouches.jpg"/></div><div class="ind-marquee__card"><img alt="Stand-Up Pouches" src="assets/dlg/products/stand-up-pouches.jpg"/></div><div class="ind-marquee__card"><img alt="Center Seal Pouches" src="assets/dlg/products/center-seal-pouches.jpg"/></div><div class="ind-marquee__card"><img alt="Zipper Pouches" src="assets/dlg/products/zipper-pouches.jpg"/></div><div class="ind-marquee__card"><img alt="Laminated Rolls" src="assets/dlg/products/laminated-rolls.jpg"/></div><div class="ind-marquee__card"><img alt="BOPP Bags" src="assets/dlg/products/bopp-bags.jpg"/></div><div class="ind-marquee__card"><img alt="Three Side Seal Pouches" src="assets/dlg/products/three-side-seal-pouches.jpg"/></div></div>
+<div class="ind-marquee__track"><div class="ind-marquee__card"><img alt="AV Premium cashew nuts pouch" loading="lazy" src="assets/dlg/pouch-mockups/05-AV-Cashew-Nuts.webp"/></div></div>
 </div>
-<span class="ind-showcase__caption" id="indShowcaseCap">Food Products, High-Barrier Flexible Packaging</span>
+<span class="ind-showcase__caption" id="indShowcaseCap">Food Products</span>
 </div>
 </div>
 </div>
@@ -345,13 +347,21 @@
 <div class="container" style="text-align:center;">
 <h2 style="margin-bottom:32px;">Brands We Serve</h2>
 <div class="brand-wall anim-item anim-fade-up" style="margin-bottom:52px;">
-<div class="brand-card"><span class="brand-card__name">NICE</span></div>
-<div class="brand-card"><span class="brand-card__name">ACTIVE</span></div>
-<div class="brand-card"><span class="brand-card__name">MASTINGO</span></div>
-<div class="brand-card"><span class="brand-card__name">GOLD</span></div>
-<div class="brand-card"><span class="brand-card__name">CHAR EKKE</span></div>
-<div class="brand-card"><span class="brand-card__name">CHARMINAR</span></div>
-<div class="brand-card"><span class="brand-card__name">SONA SIKKA</span></div>
+<div class="brand-card"><img src="assets/dlg/brands/Active.webp" alt="Active" loading="lazy" decoding="async"/></div>
+<div class="brand-card"><img src="assets/dlg/brands/AV-Premium.webp" alt="AV Premium" loading="lazy" decoding="async"/></div>
+<div class="brand-card"><img src="assets/dlg/brands/Charminar.webp" alt="Charminar" loading="lazy" decoding="async"/></div>
+<div class="brand-card"><img src="assets/dlg/brands/DJS-07.webp" alt="DJS 07" loading="lazy" decoding="async"/></div>
+<div class="brand-card"><img src="assets/dlg/brands/Fun-Time.webp" alt="Fun Time" loading="lazy" decoding="async"/></div>
+<div class="brand-card"><img src="assets/dlg/brands/Gold.webp" alt="Gold" loading="lazy" decoding="async"/></div>
+<div class="brand-card"><img src="assets/dlg/brands/Hulchal.webp" alt="Hulchal" loading="lazy" decoding="async"/></div>
+<div class="brand-card"><img src="assets/dlg/brands/Jai-Govind-Ji.webp" alt="Jai Govind Ji" loading="lazy" decoding="async"/></div>
+<div class="brand-card"><img src="assets/dlg/brands/Manik-Gold.webp" alt="Manik Gold" loading="lazy" decoding="async"/></div>
+<div class="brand-card"><img src="assets/dlg/brands/Mansukhji.webp" alt="Mansukhji" loading="lazy" decoding="async"/></div>
+<div class="brand-card"><img src="assets/dlg/brands/Pavan-Ji.webp" alt="Pavan Ji" loading="lazy" decoding="async"/></div>
+<div class="brand-card"><img src="assets/dlg/brands/Pooja.webp" alt="Pooja" loading="lazy" decoding="async"/></div>
+<div class="brand-card"><img src="assets/dlg/brands/Riddhi-Siddhi.webp" alt="Riddhi Siddhi" loading="lazy" decoding="async"/></div>
+<div class="brand-card"><img src="assets/dlg/brands/Shri-Niwas.webp" alt="Shri Niwas" loading="lazy" decoding="async"/></div>
+<div class="brand-card"><img src="assets/dlg/brands/Sunil.webp" alt="Sunil" loading="lazy" decoding="async"/></div>
 </div>
 <h3 style="margin-bottom:24px;">Our Group of Companies</h3>
 <div class="grid grid--4 anim-item anim-fade-up">

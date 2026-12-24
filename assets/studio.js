@@ -8,6 +8,7 @@
       $('#mobileToggle').focus();
     }
   });
+  const mobile = matchMedia("(max-width: 900px), (pointer: coarse)");
   const stage = $('.stage');
   const banner = $('.page-banner__bg');
   const about = $('#about .about-media-img');
@@ -30,7 +31,7 @@
     }
     const h = stage.offsetHeight;
     document.body.classList.toggle('past-stage',scrollY > h*.75);
-    if (scrollY < h + 100) {
+    if (!mobile.matches && scrollY < h + 100) {
       stage.style.setProperty('--drift', y*.19+'px');
 
     }

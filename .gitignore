@@ -1,5 +1,2 @@
-# Unused local media and earlier carousel distribution
-/assets/dlg/hero-drone.mp4
-/assets/dlg/concepts.webp
-/assets/vendor/swiper.min.css
-/assets/vendor/swiper.min.js
+.DS_Store
+Thumbs.db
