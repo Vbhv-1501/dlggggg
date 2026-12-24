@@ -206,3 +206,14 @@ h2 em,.stage em{font-family:Editorial,Georgia,serif;font-weight:430;letter-spaci
  .actions a{font-size:12px}
  .catalog .icon{display:none}
 }
+
+/* Pouch gallery */
+.pouch-gallery .gallery-tile{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;padding:0 0 16px;color:var(--dlg-purple);font:700 clamp(14px,1.1vw,18px)/1.4 Manrope,Arial,sans-serif}
+.pouch-gallery img{aspect-ratio:1;height:auto;margin-bottom:14px}
+.pouch-gallery span{padding:0 10px;margin-block:auto}
+.pouch-gallery button:focus-visible{outline:3px solid var(--dlg-orange);outline-offset:3px}
+@media(max-width:767px){
+ .pouch-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .pouch-gallery .gallery-tile{font-size:13px;padding-bottom:12px}
+ .pouch-gallery img{margin-bottom:10px}
+}
