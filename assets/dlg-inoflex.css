@@ -566,6 +566,12 @@ p:last-child { margin-bottom: 0; }
   line-height: 1.1;
   display: block;
 }
+.ceo-note-card__name {
+  display: block;
+  margin-top: 12px;
+  font: 700 1.1rem/1.3 'Manrope', sans-serif;
+  color: var(--dlg-purple);
+}
 .ceo-note-card__role {
   font-family: 'Manrope', sans-serif;
   font-size: 0.84rem;
