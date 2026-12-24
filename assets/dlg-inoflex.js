@@ -82,7 +82,15 @@
           other.classList.toggle("is-active", other === item);
           other.querySelector("button").setAttribute("aria-expanded", String(other === item));
         });
-        const sources = item.dataset.indImages.split(" ");
+        // Keep the desktop preview populated when every panel is closed.
+        if (!item && narrow.matches) {
+          showcase.remove();
+          return;
+        }
+        const sources = item
+          ? item.dataset.indImages.split(" ")
+          : [...new Set(Array.from(items, row => row.dataset.indImages.split(" ")[0]))]
+              .filter(src => src.includes("/pouch-mockups/"));
         const cards = sources.map(src => {
           const card = document.createElement("div");
           card.className = "ind-marquee__card";
@@ -102,11 +110,13 @@
             track.append(copy);
           });
         }
-        showcase.querySelector(".ind-showcase__caption").textContent = item.dataset.indCap;
+        showcase.querySelector(".ind-showcase__caption").textContent = item ? item.dataset.indCap : "Pouch gallery";
         (narrow.matches ? item : list).append(showcase);
         if (track.getAnimations) track.getAnimations().forEach(animation => animation.currentTime = 0);
       }
-      items.forEach(item => item.querySelector("button").addEventListener("click", () => select(item)));
+      items.forEach(item => item.querySelector("button").addEventListener("click", () => {
+        select(item.classList.contains("is-active") ? null : item);
+      }));
       const sync = () => select(list.querySelector(".ind-acc-item.is-active"));
       narrow.addEventListener("change", sync);
       sync();

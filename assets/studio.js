@@ -1,6 +1,27 @@
 (() => {
   const $ = s => document.querySelector(s);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.brand-wall').forEach(wall => {
+    const track = document.createElement('div');
+    track.className = 'brand-track';
+    const cards = Array.from(wall.children);
+    track.append(...cards);
+    for (const card of cards) {
+      const copy = card.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      track.append(copy);
+    }
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = 'brand-toggle';
+    control.setAttribute('aria-label', 'Pause logo carousel');
+    control.addEventListener('click', () => {
+      const paused = track.classList.toggle('paused');
+      control.setAttribute('aria-label', paused ? 'Resume logo carousel' : 'Pause logo carousel');
+    });
+    wall.append(track, control);
+    wall.classList.add('carousel-ready');
+  });
   const menu = $('#navMenu');
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && menu.classList.contains('is-open')) {

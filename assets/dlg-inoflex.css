@@ -356,6 +356,8 @@ p:last-child { margin-bottom: 0; }
   transition: color 0.22s var(--dlg-ease);
 }
 .ind-acc-item.is-active .ind-acc-btn { color: var(--dlg-orange); }
+.ind-acc-btn > svg { transition: transform .25s ease; }
+.ind-acc-item.is-active .ind-acc-btn > svg { transform: rotate(180deg); }
 .ind-acc-panel { display: none; padding: 0 20px 14px; font-size: 0.9rem; color: var(--dlg-muted); }
 .ind-acc-item.is-active .ind-acc-panel { display: block; }
 
